@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Forma — Build Your Life System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --black:#0a0908;
+  --black2:#111009;
+  --surface:#161412;
+  --surface2:#1e1b18;
+  --border:#2a2620;
+  --gold:#c9922a;
+  --gold2:#e8b455;
+  --gold3:#f5d48a;
+  --cream:#f0ece3;
+  --cream2:#c8c2b6;
+  --cream3:#7a7468;
+  --white:#faf8f4;
+  --red:#c44a3a;
+}
+
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--black);
+  color:var(--cream);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cursor{
+  position:fixed;width:8px;height:8px;
+  background:var(--gold2);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.15s ease;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(232,180,85,0.4);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:transform 0.35s ease,width 0.3s,height 0.3s,opacity 0.3s;
+  transform:translate(-50%,-50%);
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.25rem 1.5rem;
+  background:rgba(10,9,8,0.85);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:300;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--cream);text-decoration:none;
+}
+.nav-logo em{font-style:normal;color:var(--gold2);}
+.nav-pill{
+  font-size:0.7rem;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  background:var(--gold);color:var(--black);
+  padding:0.5rem 1.1rem;border-radius:100px;
+  text-decoration:none;transition:background 0.2s;
+  border:none;cursor:none;
+}
+.nav-pill:hover{background:var(--gold2);}
+
+/* TICKER */
+.ticker{
+  margin-top:60px;
+  background:var(--gold);
+  padding:0.6rem 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.ticker-inner{
+  display:inline-flex;gap:0;
+  animation:ticker 22s linear infinite;
+}
+.ticker-item{
+  font-size:0.7rem;font-weight:700;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--black);padding:0 2rem;
+}
+.ticker-dot{color:rgba(0,0,0,0.4);padding:0 0.5rem;}
+@keyframes ticker{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+
+/* HERO */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:3rem 1.5rem 8rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:0.6;
+}
+.hero-glow{
+  position:absolute;top:-20%;right:-30%;
+  width:70vw;height:70vw;max-width:500px;max-height:500px;
+  background:radial-gradient(circle,rgba(201,146,42,0.12) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  margin-bottom:2rem;
+  animation:fadeUp 0.8s ease both;
+}
+.eyebrow-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--gold2);
+  animation:pulse 2s ease infinite;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.5;transform:scale(1.4)}
+}
+.eyebrow-text{
+  font-size:0.7rem;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--gold2);
+}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.4rem,13vw,6rem);
+  font-weight:300;line-height:0.95;
+  letter-spacing:-0.01em;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+h1 em{
+  font-style:italic;color:var(--gold2);
+  display:block;
+}
+h1 strong{
+  font-weight:300;
+  display:block;
+}
+.hero-sub{
+  font-size:0.95rem;font-weight:400;
+  color:var(--cream2);line-height:1.75;
+  max-width:340px;margin-bottom:2.5rem;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+.hero-sub span{color:var(--cream);font-weight:500;}
+
+.hero-cta-row{
+  display:flex;flex-direction:column;gap:0.75rem;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+.btn-gold{
+  display:flex;align-items:center;justify-content:center;gap:0.6rem;
+  background:var(--gold);color:var(--black);
+  font-family:'Syne',sans-serif;
+  font-size:0.85rem;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:1.1rem 2rem;border-radius:4px;
+  text-decoration:none;border:none;cursor:none;
+  transition:background 0.2s,transform 0.15s;
+  position:relative;overflow:hidden;
+}
+.btn-gold::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent);
+  transform:translateX(-100%);
+  transition:transform 0.5s ease;
+}
+.btn-gold:hover::after{transform:translateX(100%);}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-ghost{
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;font-weight:500;
+  color:var(--cream3);letter-spacing:0.04em;
+  text-decoration:none;cursor:none;
+  transition:color 0.2s;padding:0.5rem;
+}
+.btn-ghost:hover{color:var(--cream);}
+
+.hero-proof{
+  display:flex;align-items:center;gap:1rem;
+  margin-top:2.5rem;padding-top:2.5rem;
+  border-top:1px solid var(--border);
+  animation:fadeUp 0.8s 0.4s ease both;
+}
+.proof-avatars{display:flex;}
+.proof-avatars span{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--black);
+  margin-right:-8px;
+  font-size:0.65rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--black);
+}
+.proof-avatars span:nth-child(1){background:#c9b89a;}
+.proof-avatars span:nth-child(2){background:#b8a688;}
+.proof-avatars span:nth-child(3){background:#a89478;}
+.proof-avatars span:nth-child(4){background:#987e64;}
+.proof-text{font-size:0.78rem;color:var(--cream3);line-height:1.4;margin-left:12px;}
+.proof-text strong{color:var(--gold2);font-weight:600;}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* PRICE MOMENT */
+.price-moment{
+  padding:4rem 1.5rem;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.price-moment::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(201,146,42,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.price-label{
+  font-size:0.7rem;font-weight:600;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cream3);margin-bottom:1rem;
+}
+.price-big{
+  font-family:'Cormorant Garamond',serif;
+  font-size:7rem;font-weight:300;
+  line-height:0.9;color:var(--gold2);
+  position:relative;display:inline-block;
+}
+.price-big sup{
+  font-size:2.5rem;vertical-align:super;
+  line-height:1;color:var(--gold);
+}
+.price-compare{
+  font-size:0.85rem;color:var(--cream3);
+  margin-top:1rem;line-height:1.6;
+}
+.price-compare del{color:var(--cream3);opacity:0.5;}
+.price-compare strong{color:var(--cream);font-weight:500;}
+
+/* SECTION BASE */
+.section{padding:5rem 1.5rem;}
+.section-eyebrow{
+  font-size:0.65rem;font-weight:700;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.section-eyebrow::before{
+  content:'';display:block;
+  width:24px;height:1px;background:var(--gold);
+}
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,8vw,3.5rem);
+  font-weight:300;line-height:1.05;
+  letter-spacing:-0.01em;margin-bottom:1.25rem;
+}
+h2 em{font-style:italic;color:var(--gold2);}
+.section-body{
+  font-size:0.9rem;color:var(--cream2);
+  line-height:1.8;margin-bottom:2rem;
+}
+
+/* TEMPLATES */
+.templates{background:var(--black);}
+.template-stack{
+  display:flex;flex-direction:column;gap:1px;
+  border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+  margin-top:2.5rem;
+}
+.template-row{
+  display:flex;align-items:center;
+  background:var(--surface);
+  padding:1.1rem 1.25rem;
+  gap:1rem;
+  transition:background 0.2s;
+  cursor:none;
+  position:relative;
+}
+.template-row:hover{background:var(--surface2);}
+.template-row.featured-row{
+  background:var(--surface2);
+  border-left:2px solid var(--gold);
+}
+.t-icon{
+  width:42px;height:42px;border-radius:8px;
+  background:var(--black2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.t-info{flex:1;min-width:0;}
+.t-name{
+  font-size:0.9rem;font-weight:600;
+  color:var(--cream);margin-bottom:0.2rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.t-desc{
+  font-size:0.72rem;color:var(--cream3);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.t-right{
+  display:flex;flex-direction:column;
+  align-items:flex-end;gap:0.3rem;flex-shrink:0;
+}
+.t-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:300;
+  color:var(--gold2);line-height:1;
+}
+.t-badge{
+  font-size:0.6rem;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;
+  background:var(--gold);color:var(--black);
+  padding:0.2rem 0.5rem;border-radius:2px;
+}
+.t-badge.new{background:var(--surface2);color:var(--gold);border:1px solid var(--gold);}
+
+/* WHY CARDS */
+.why{background:var(--surface);}
+.why-cards{
+  display:flex;flex-direction:column;gap:1px;
+  margin-top:2.5rem;
+}
+.why-card{
+  background:var(--black);
+  padding:1.75rem 1.5rem;
+  border-radius:0;
+  position:relative;
+  overflow:hidden;
+}
+.why-card:first-child{border-radius:8px 8px 0 0;}
+.why-card:last-child{border-radius:0 0 8px 8px;}
+.why-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4rem;font-weight:300;
+  color:var(--border);
+  position:absolute;top:-0.5rem;right:1rem;
+  line-height:1;pointer-events:none;
+}
+.why-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:400;
+  color:var(--cream);margin-bottom:0.6rem;line-height:1.2;
+}
+.why-card h3 em{font-style:italic;color:var(--gold2);}
+.why-card p{
+  font-size:0.83rem;color:var(--cream3);
+  line-height:1.75;
+}
+
+/* TESTIMONIALS */
+.testimonials{background:var(--black);}
+.testi-scroll{
+  display:flex;gap:1rem;
+  overflow-x:auto;
+  padding-bottom:1rem;
+  margin-top:2rem;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.testi-scroll::-webkit-scrollbar{display:none;}
+.testi-card{
+  flex-shrink:0;width:280px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:1.5rem;
+}
+.testi-stars{
+  color:var(--gold2);font-size:0.8rem;
+  margin-bottom:1rem;letter-spacing:0.1em;
+}
+.testi-q{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:300;
+  font-style:italic;
+  color:var(--cream);line-height:1.5;
+  margin-bottom:1.25rem;
+}
+.testi-author{
+  display:flex;align-items:center;gap:0.75rem;
+}
+.testi-av{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--surface2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-weight:700;color:var(--gold2);
+  flex-shrink:0;
+}
+.testi-name{font-size:0.8rem;font-weight:600;color:var(--cream);}
+.testi-handle{font-size:0.7rem;color:var(--cream3);}
+
+/* COMPARISON */
+.compare{background:var(--surface);}
+.compare-table{
+  margin-top:2rem;
+  border:1px solid var(--border);
+  border-radius:8px;overflow:hidden;
+}
+.compare-row{
+  display:flex;align-items:center;
+  padding:1rem 1.25rem;
+  border-bottom:1px solid var(--border);
+  gap:1rem;
+}
+.compare-row:last-child{border-bottom:none;}
+.compare-row.header{
+  background:var(--surface2);
+  padding:0.75rem 1.25rem;
+}
+.compare-item{flex:2;font-size:0.85rem;color:var(--cream2);}
+.compare-header-item{
+  flex:1;text-align:center;
+  font-size:0.65rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--cream3);
+}
+.compare-header-item.hl{color:var(--gold2);}
+.compare-val{
+  flex:1;text-align:center;
+  font-size:0.9rem;
+}
+.compare-val.yes{color:#6dbf7a;}
+.compare-val.no{color:var(--cream3);opacity:0.4;}
+.compare-val.gold{
+  color:var(--gold2);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;
+}
+
+/* FINAL CTA */
+.final-cta{
+  padding:5rem 1.5rem 7rem;
+  background:var(--black);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.final-cta::before{
+  content:'';position:absolute;
+  bottom:-50%;left:50%;transform:translateX(-50%);
+  width:80vw;height:80vw;max-width:400px;max-height:400px;
+  background:radial-gradient(circle,rgba(201,146,42,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+.final-cta h2{font-size:clamp(2.2rem,9vw,3.2rem);}
+.final-cta .section-body{
+  max-width:320px;margin-left:auto;margin-right:auto;
+}
+.final-price-note{
+  font-size:0.75rem;color:var(--cream3);
+  margin-top:1rem;letter-spacing:0.03em;
+}
+.final-price-note span{color:var(--gold2);}
+
+/* STICKY BOTTOM BAR */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:rgba(10,9,8,0.96);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  padding:1rem 1.5rem calc(1rem + env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:1rem;
+  transform:translateY(100%);
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.sticky-bar.visible{transform:translateY(0);}
+.sticky-bar-text{flex:1;}
+.sticky-bar-text strong{
+  display:block;font-size:0.85rem;font-weight:600;
+  color:var(--cream);margin-bottom:0.1rem;
+}
+.sticky-bar-text span{font-size:0.72rem;color:var(--cream3);}
+.sticky-bar-btn{
+  background:var(--gold);color:var(--black);
+  font-family:'Syne',sans-serif;
+  font-size:0.8rem;font-weight:700;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:0.75rem 1.4rem;border-radius:4px;
+  border:none;cursor:pointer;
+  white-space:nowrap;flex-shrink:0;
+  transition:background 0.2s;
+}
+.sticky-bar-btn:hover{background:var(--gold2);}
+
+/* FOOTER */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  padding:2rem 1.5rem calc(2rem + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:1.5rem;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:300;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--cream);
+}
+.footer-logo em{font-style:normal;color:var(--gold);}
+.footer-links{
+  display:flex;flex-wrap:wrap;gap:1.25rem;
+}
+.footer-links a{
+  font-size:0.75rem;color:var(--cream3);
+  text-decoration:none;letter-spacing:0.04em;
+  transition:color 0.2s;cursor:none;
+}
+.footer-links a:hover{color:var(--gold2);}
+.footer-copy{
+  font-size:0.7rem;color:var(--cream3);
+  opacity:0.5;border-top:1px solid var(--border);
+  padding-top:1.5rem;
+}
+
+/* REVEAL ANIMATION */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity 0.7s ease,transform 0.7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* DESKTOP ADJUSTMENTS */
+@media(min-width:600px){
+  .hero{padding:5rem 3rem 8rem;}
+  .section{padding:6rem 3rem;}
+  .template-stack{display:grid;grid-template-columns:1fr 1fr;}
+  .template-row:last-child{grid-column:1/-1;}
+  .testi-card{width:320px;}
+}
+
+@media(hover:hover){
+  body{cursor:auto;}
+  .cursor,.cursor-ring{display:block;}
+  nav a,button,a{cursor:none;}
+}
+@media(hover:none){
+  .cursor,.cursor-ring{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">F<em>o</em>rma</a>
+  <a href="#templates" class="nav-pill">Browse →</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">One-time payment</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Instant access</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Apple Pay ready</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Works with free Notion</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">4,200+ people organized</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Free updates forever</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">One-time payment</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Instant access</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Apple Pay ready</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Works with free Notion</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">4,200+ people organized</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">Free updates forever</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    <span class="eyebrow-text">Premium Notion Templates</span>
+  </div>
+
+  <h1>
+    <strong>Your life,</strong>
+    <em>finally</em>
+    <strong>in order.</strong>
+  </h1>
+
+  <p class="hero-sub">
+    Stop planning to get organized.<br>
+    <span>One click. 60 seconds.</span> A system that actually sticks — for less than your next coffee.
+  </p>
+
+  <div class="hero-cta-row">
+    <a href="#templates" class="btn-gold">
+      Get your template
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#why" class="btn-ghost">See why it works ↓</a>
+  </div>
+
+  <div class="hero-proof">
+    <div class="proof-avatars">
+      <span>JK</span><span>ML</span><span>AR</span><span>TP</span>
+    </div>
+    <div class="proof-text">
+      <strong>4,200+ people</strong> got organized<br>for less than a coffee this month
+    </div>
+  </div>
+</section>
+
+<!-- PRICE MOMENT -->
+<div class="price-moment reveal">
+  <p class="price-label">Starting from</p>
+  <div class="price-big"><sup>$</sup>5</div>
+  <p class="price-compare">
+    Less than a coffee.<br>
+    <strong>Stays with you forever.</strong><br>
+    <del>Hours of building it yourself</del> — skip to the result.
+  </p>
+</div>
+
+<!-- TEMPLATES -->
+<section class="section templates" id="templates">
+  <p class="section-eyebrow">Templates</p>
+  <h2>Pick your<br><em>system.</em></h2>
+  <p class="section-body">Every template is built to feel effortless — not like homework. Duplicate to Notion in one click.</p>
+
+  <div class="template-stack reveal">
+    <div class="template-row featured-row">
+      <div class="t-icon">🧠</div>
+      <div class="t-info">
+        <div class="t-name">Life OS — Full System</div>
+        <div class="t-desc">Goals, habits, finance, weekly planning</div>
+      </div>
+      <div class="t-right">
+        <div class="t-price">$9</div>
+        <div class="t-badge">Best seller</div>
+      </div>
+    </div>
+    <div class="template-row">
+      <div class="t-icon">💰</div>
+      <div class="t-info">
+        <div class="t-name">Finance Tracker</div>
+        <div class="t-desc">Budget, spending, savings goals</div>
+      </div>
+      <div class="t-right">
+        <div class="t-price">$5</div>
+      </div>
+    </div>
+    <div class="template-row">
+      <div class="t-icon">🎯</div>
+      <div class="t-info">
+        <div class="t-name">Habit & Goals</div>
+        <div class="t-desc">Daily habits, weekly reviews, identity</div>
+      </div>
+      <div class="t-right">
+        <div class="t-price">$5</div>
+      </div>
+    </div>
+    <div class="template-row">
+      <div class="t-icon">💼</div>
+      <div class="t-info">
+        <div class="t-name">Freelancer Hub</div>
+        <div class="t-desc">Clients, invoices, project pipeline</div>
+      </div>
+      <div class="t-right">
+        <div class="t-price">$7</div>
+        <div class="t-badge new">New</div>
+      </div>
+    </div>
+    <div class="template-row">
+      <div class="t-icon">📱</div>
+      <div class="t-info">
+        <div class="t-name">Content Creator Kit</div>
+        <div class="t-desc">Calendar, ideas, analytics, brand</div>
+      </div>
+      <div class="t-right">
+        <div class="t-price">$7</div>
+      </div>
+    </div>
+    <div class="template-row">
+      <div class="t-icon">📦</div>
+      <div class="t-info">
+        <div class="t-name">Everything Bundle</div>
+        <div class="t-desc">All templates + future releases</div>
+      </div>
+      <div class="t-right">
+        <div class="t-price">$19</div>
+        <div class="t-badge">Save 60%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section why" id="why">
+  <p class="section-eyebrow">The philosophy</p>
+  <h2>$5 is<br><em>nothing.</em><br>The decision<br>is everything.</h2>
+
+  <div class="why-cards reveal">
+    <div class="why-card">
+      <div class="why-num">01</div>
+      <h3>Below the <em>hesitation</em> threshold</h3>
+      <p>$5 bypasses the "do I really need this?" moment entirely. It's an impulse that finally serves you instead of costing you.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">02</div>
+      <h3>The <em>commitment</em> effect</h3>
+      <p>Paying even a small amount means you'll actually use it. Free templates get ignored. Paid ones get opened, used, and loved.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">03</div>
+      <h3>You're buying an <em>identity</em></h3>
+      <p>Not a template. The version of you who is organized, intentional, and in control — that's what lives inside this $5.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-num">04</div>
+      <h3>It <em>compounds</em> forever</h3>
+      <p>A coffee is gone in 10 minutes. This stays in your workspace for as long as you live. $5 divided by 365 days = $0.01 per day of clarity.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <p class="section-eyebrow">Real people</p>
+  <h2>What <em>$7</em> did<br>for them.</h2>
+
+  <div class="testi-scroll reveal">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-q">"I've been meaning to get organized for two years. Set this up in 20 minutes. My whole life is in there now."</p>
+      <div class="testi-author">
+        <div class="testi-av">SL</div>
+        <div>
+          <div class="testi-name">Sarah L.</div>
+          <div class="testi-handle">@sarahlife · Designer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-q">"Thought it was too cheap to be good. Completely wrong. The finance tracker alone saved me way more than $5 in week one."</p>
+      <div class="testi-author">
+        <div class="testi-av">MK</div>
+        <div>
+          <div class="testi-name">Marcus K.</div>
+          <div class="testi-handle">@marcus.builds · Dev</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-q">"Sent it to my whole team. Best impulse buy of the year. For $7 each this is honestly embarrassing value."</p>
+      <div class="testi-author">
+        <div class="testi-av">AJ</div>
+        <div>
+          <div class="testi-name">Amira J.</div>
+          <div class="testi-handle">@amiracreates · Founder</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-q">"I open this every single morning. It replaced my scattered notes, three apps, and two notebooks. For five dollars."</p>
+      <div class="testi-author">
+        <div class="testi-av">RN</div>
+        <div>
+          <div class="testi-name">Rena N.</div>
+          <div class="testi-handle">@rena.does · Freelancer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section compare">
+  <p class="section-eyebrow">The reality</p>
+  <h2>What else costs<br><em>$5?</em></h2>
+
+  <div class="compare-table reveal">
+    <div class="compare-row header">
+      <div class="compare-item" style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream3);">What you get</div>
+      <div class="compare-header-item">Others</div>
+      <div class="compare-header-item hl">Forma</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-item">Lasts longer than 10 mins</div>
+      <div class="compare-val no">✕</div>
+      <div class="compare-val yes">✓</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-item">Actually useful tomorrow</div>
+      <div class="compare-val no">✕</div>
+      <div class="compare-val yes">✓</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-item">Compounds over time</div>
+      <div class="compare-val no">✕</div>
+      <div class="compare-val yes">✓</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-item">One-time, no subscription</div>
+      <div class="compare-val no">✕</div>
+      <div class="compare-val yes">✓</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-item">Cost per day of use</div>
+      <div class="compare-val" style="color:var(--cream3);font-size:0.8rem;">$5.00</div>
+      <div class="compare-val gold">$0.01</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <p class="section-eyebrow" style="justify-content:center;">The decision</p>
+  <h2>You've already spent<br>$5 on <em>worse</em><br>things today.</h2>
+  <p class="section-body">This one doesn't expire. It doesn't disappear. It might actually change something.</p>
+  <a href="#templates" class="btn-gold" style="display:inline-flex;margin-top:0.5rem;">
+    Start for $5
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <p class="final-price-note">Apple Pay · Google Pay · Card · <span>Instant delivery</span></p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">F<em>o</em>rma</div>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">Templates</a>
+    <a href="#">Contact</a>
+    <a href="#">Refund policy</a>
+    <a href="#">Terms</a>
+  </div>
+  <p class="footer-copy">© 2025 Forma. All rights reserved. Not affiliated with Notion.</p>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">
+    <strong>Life OS Template</strong>
+    <span>Most popular · Instant access</span>
+  </div>
+  <button class="sticky-bar-btn" onclick="document.getElementById('templates').scrollIntoView({behavior:'smooth'})">
+    Get it — $9
+  </button>
+</div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2)';
+    ring.style.width='56px';ring.style.height='56px';
+    ring.style.opacity='0.6';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.width='36px';ring.style.height='36px';
+    ring.style.opacity='1';
+  });
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+reveals.forEach(r=>observer.observe(r));
+
+// Sticky bar
+const stickyBar = document.getElementById('stickyBar');
+let lastScroll=0;
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY;
+  if(s>400){
+    stickyBar.classList.add('visible');
+  } else {
+    stickyBar.classList.remove('visible');
+  }
+  lastScroll=s;
+},{ passive:true });
+</script>
+</body>
+</html>
